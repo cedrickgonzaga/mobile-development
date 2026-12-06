@@ -26,10 +26,19 @@ class AppColors {
   // Translucent washes used for chips, outlines and soft highlights.
   static const charcoal08 = Color(0x14282A2E);
   static const charcoal04 = Color(0x0A282A2E);
+  static const charcoal45 = Color(0x73282A2E);
   static const charcoal72 = Color(0xB8282A2E);
   static const purple16 = Color(0x299A9DE5);
   static const purple10 = Color(0x1A9A9DE5);
   static const teal16 = Color(0x299CBFB4);
   static const yellow24 = Color(0x3DFCD378);
   static const white70 = Color(0xB3FFFFFF);
+
+  // Solid shades used for animated button press / hover states.
+  static const charcoalPressed = Color(0xFF3A3C41);
+  static const purpleHover = Color(0xFFA8ABEB);
+  static const purplePressed = Color(0xFF8589DE);
+  static const dangerPressed = Color(0xFFA95349);
+  static const danger16 = Color(0x29C2695F);
+  static const danger10 = Color(0x1AC2695F);
 }

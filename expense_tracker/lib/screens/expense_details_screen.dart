@@ -5,6 +5,7 @@ import '../models/expense.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
+import '../theme/app_theme.dart';
 import '../utils/formatters.dart';
 import '../utils/page_routes.dart';
 import '../widgets/app_card.dart';
@@ -75,10 +76,7 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
               child: const Text('Cancel'),
             ),
             FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.danger,
-                foregroundColor: AppColors.white,
-              ),
+              style: AppTheme.dangerFilledButtonStyle,
               onPressed: () => Navigator.of(dialogContext).pop(true),
               child: const Text('Delete'),
             ),
@@ -205,9 +203,7 @@ class _DetailsBody extends StatelessWidget {
             'Delete',
             style: TextStyle(color: AppColors.danger),
           ),
-          style: OutlinedButton.styleFrom(
-            side: BorderSide(color: AppColors.danger.withValues(alpha: 0.35)),
-          ),
+          style: AppTheme.dangerOutlinedButtonStyle,
         ),
       ],
     );

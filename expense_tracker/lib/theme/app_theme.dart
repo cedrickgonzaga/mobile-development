@@ -14,6 +14,10 @@ class AppTheme {
   static const cardRadius = 24.0;
   static const fieldRadius = 16.0;
 
+  /// Shared rhythm for colour/scale transitions on every tappable control.
+  static const pressAnimation = Duration(milliseconds: 180);
+  static const pressScaleAnimation = Duration(milliseconds: 130);
+
   static ThemeData get light {
     const scheme = ColorScheme.light(
       primary: AppColors.purple,
@@ -91,9 +95,23 @@ class AppTheme {
 
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
-          backgroundColor: const WidgetStatePropertyAll(AppColors.charcoal),
-          foregroundColor: const WidgetStatePropertyAll(AppColors.white),
-          overlayColor: const WidgetStatePropertyAll(AppColors.charcoal08),
+          animationDuration: pressAnimation,
+          backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+          backgroundBuilder: _animatedBackground(
+            base: AppColors.charcoal,
+            pressed: AppColors.purple,
+            hovered: AppColors.charcoalPressed,
+            focused: AppColors.charcoalPressed,
+            disabled: AppColors.charcoal45,
+          ),
+          foregroundColor: _animatedColor(
+            base: AppColors.white,
+            pressed: AppColors.charcoal,
+            hovered: AppColors.white,
+            focused: AppColors.white,
+            disabled: AppColors.white70,
+          ),
+          overlayColor: const WidgetStatePropertyAll(Colors.transparent),
           elevation: const WidgetStatePropertyAll(0),
           minimumSize: const WidgetStatePropertyAll(Size(0, 56)),
           padding: const WidgetStatePropertyAll(
@@ -115,14 +133,32 @@ class AppTheme {
 
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: ButtonStyle(
-          foregroundColor: const WidgetStatePropertyAll(AppColors.charcoal),
-          overlayColor: const WidgetStatePropertyAll(AppColors.charcoal04),
+          animationDuration: pressAnimation,
+          foregroundColor: _animatedColor(
+            base: AppColors.charcoal,
+            pressed: AppColors.charcoal,
+            hovered: AppColors.charcoal,
+            focused: AppColors.charcoal,
+            disabled: AppColors.muted,
+          ),
+          backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+          backgroundBuilder: _animatedBackground(
+            base: Colors.transparent,
+            pressed: AppColors.purple16,
+            hovered: AppColors.purple10,
+            focused: AppColors.purple10,
+            disabled: Colors.transparent,
+          ),
+          overlayColor: const WidgetStatePropertyAll(Colors.transparent),
           minimumSize: const WidgetStatePropertyAll(Size(0, 52)),
           padding: const WidgetStatePropertyAll(
             EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           ),
-          side: const WidgetStatePropertyAll(
-            BorderSide(color: AppColors.charcoal08),
+          side: _animatedSide(
+            base: const BorderSide(color: AppColors.charcoal08),
+            pressed: const BorderSide(color: AppColors.purple, width: 1.2),
+            focused: const BorderSide(color: AppColors.purple, width: 1.2),
+            disabled: const BorderSide(color: AppColors.charcoal04),
           ),
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
@@ -140,8 +176,23 @@ class AppTheme {
 
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
-          foregroundColor: const WidgetStatePropertyAll(AppColors.charcoal),
-          overlayColor: const WidgetStatePropertyAll(AppColors.charcoal04),
+          animationDuration: pressAnimation,
+          foregroundColor: _animatedColor(
+            base: AppColors.charcoal,
+            pressed: AppColors.charcoal,
+            hovered: AppColors.charcoal,
+            focused: AppColors.charcoal,
+            disabled: AppColors.muted,
+          ),
+          backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+          backgroundBuilder: _animatedBackground(
+            base: Colors.transparent,
+            pressed: AppColors.purple10,
+            hovered: AppColors.charcoal04,
+            focused: AppColors.charcoal04,
+            disabled: Colors.transparent,
+          ),
+          overlayColor: const WidgetStatePropertyAll(Colors.transparent),
           padding: const WidgetStatePropertyAll(
             EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           ),
@@ -153,6 +204,28 @@ class AppTheme {
               letterSpacing: 0.1,
             ),
           ),
+        ),
+      ),
+
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(
+          animationDuration: pressAnimation,
+          foregroundColor: _animatedColor(
+            base: AppColors.charcoal,
+            pressed: AppColors.charcoal,
+            hovered: AppColors.charcoal,
+            focused: AppColors.charcoal,
+            disabled: AppColors.muted,
+          ),
+          backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+          backgroundBuilder: _animatedBackground(
+            base: Colors.transparent,
+            pressed: AppColors.purple16,
+            hovered: AppColors.purple10,
+            focused: AppColors.purple10,
+            disabled: Colors.transparent,
+          ),
+          overlayColor: const WidgetStatePropertyAll(Colors.transparent),
         ),
       ),
 
@@ -328,4 +401,137 @@ class AppTheme {
       highlightColor: Colors.transparent,
     );
   }
+
+  /// Destructive filled button with the same press animation as the main
+  /// `FilledButton` theme, just in the danger colour.
+  static final ButtonStyle dangerFilledButtonStyle = ButtonStyle(
+    animationDuration: pressAnimation,
+    backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+    backgroundBuilder: _animatedBackground(
+      base: AppColors.danger,
+      pressed: AppColors.dangerPressed,
+      hovered: AppColors.dangerPressed,
+      focused: AppColors.dangerPressed,
+      disabled: AppColors.danger.withValues(alpha: 0.45),
+    ),
+    foregroundColor: _animatedColor(
+      base: AppColors.white,
+      pressed: AppColors.white,
+      hovered: AppColors.white,
+      focused: AppColors.white,
+      disabled: AppColors.white70,
+    ),
+    overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+  );
+
+  /// Destructive outlined button with a soft danger wash on press.
+  static final ButtonStyle dangerOutlinedButtonStyle = ButtonStyle(
+    animationDuration: pressAnimation,
+    foregroundColor: _animatedColor(
+      base: AppColors.danger,
+      pressed: AppColors.danger,
+      hovered: AppColors.danger,
+      focused: AppColors.danger,
+      disabled: AppColors.muted,
+    ),
+    backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+    backgroundBuilder: _animatedBackground(
+      base: Colors.transparent,
+      pressed: AppColors.danger16,
+      hovered: AppColors.danger10,
+      focused: AppColors.danger10,
+      disabled: Colors.transparent,
+    ),
+    side: _animatedSide(
+      base: BorderSide(color: AppColors.danger.withValues(alpha: 0.35)),
+      pressed: const BorderSide(color: AppColors.danger, width: 1.2),
+      focused: const BorderSide(color: AppColors.danger, width: 1.2),
+      disabled: BorderSide(color: AppColors.danger.withValues(alpha: 0.15)),
+    ),
+    overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+  );
+}
+
+/// Resolves a colour for each Material state, so background and foreground
+/// colours animate smoothly instead of switching instantly.
+Color _resolveColor(
+  Set<WidgetState> states, {
+  required Color base,
+  Color? pressed,
+  Color? hovered,
+  Color? focused,
+  Color? disabled,
+}) {
+  if (states.contains(WidgetState.disabled)) return disabled ?? base;
+  if (states.contains(WidgetState.pressed)) return pressed ?? base;
+  if (states.contains(WidgetState.focused)) {
+    return focused ?? hovered ?? base;
+  }
+  if (states.contains(WidgetState.hovered)) return hovered ?? base;
+  return base;
+}
+
+/// A [WidgetStateProperty] wrapper around [_resolveColor].
+WidgetStateProperty<Color?> _animatedColor({
+  required Color base,
+  Color? pressed,
+  Color? hovered,
+  Color? focused,
+  Color? disabled,
+}) {
+  return WidgetStateProperty.resolveWith<Color?>(
+    (states) => _resolveColor(
+      states,
+      base: base,
+      pressed: pressed,
+      hovered: hovered,
+      focused: focused,
+      disabled: disabled,
+    ),
+  );
+}
+
+/// Builds the button background with an implicit colour animation.
+///
+/// `ButtonStyle.animationDuration` only animates elevation, shape and text;
+/// this layer is what makes the background colour fade between states.
+ButtonLayerBuilder _animatedBackground({
+  required Color base,
+  Color? pressed,
+  Color? hovered,
+  Color? focused,
+  Color? disabled,
+}) {
+  return (context, states, child) {
+    return AnimatedContainer(
+      duration: AppTheme.pressAnimation,
+      curve: Curves.easeOutCubic,
+      decoration: BoxDecoration(
+        color: _resolveColor(
+          states,
+          base: base,
+          pressed: pressed,
+          hovered: hovered,
+          focused: focused,
+          disabled: disabled,
+        ),
+      ),
+      child: child,
+    );
+  };
+}
+
+/// Border-side counterpart of [_animatedColor].
+WidgetStateProperty<BorderSide?> _animatedSide({
+  required BorderSide base,
+  BorderSide? pressed,
+  BorderSide? focused,
+  BorderSide? disabled,
+}) {
+  return WidgetStateProperty.resolveWith<BorderSide?>((states) {
+    if (states.contains(WidgetState.disabled)) return disabled ?? base;
+    if (states.contains(WidgetState.pressed)) return pressed ?? base;
+    if (states.contains(WidgetState.focused)) return focused ?? base;
+    return base;
+  });
 }

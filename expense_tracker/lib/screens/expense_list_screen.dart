@@ -8,6 +8,7 @@ import '../theme/app_text_styles.dart';
 import '../utils/formatters.dart';
 import '../utils/page_routes.dart';
 import '../widgets/app_card.dart';
+import '../widgets/app_fab.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/expense_tile.dart';
 import 'expense_details_screen.dart';
@@ -87,10 +88,10 @@ class _ExpenseListScreenState extends State<ExpenseListScreen> {
     final groups = _groupByDay();
 
     return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: AppFab(
         onPressed: _openAdd,
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('Add expense'),
+        icon: Icons.add_rounded,
+        label: 'Add expense',
       ),
       body: SafeArea(
         bottom: false,

@@ -7,8 +7,9 @@ import 'home_screen.dart';
 
 /// Holds the three top-level tabs.
 ///
-/// The body is built from a plain switch rather than an IndexedStack so that
-/// switching tabs recreates the screen and re-reads its data from SQLite.
+/// The body is built from a switch inside an AnimatedSwitcher (rather than an
+/// IndexedStack) so switching tabs recreates the screen and re-reads its data
+/// from SQLite, while still fading smoothly between tabs.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -27,11 +28,44 @@ class _MainShellState extends State<MainShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: switch (_index) {
-        0 => HomeScreen(onViewAll: () => _selectTab(1)),
-        1 => const ExpenseListScreen(),
-        _ => const AboutScreen(),
-      },
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        layoutBuilder: (currentChild, previousChildren) {
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              ...previousChildren,
+              ?currentChild,
+            ],
+          );
+        },
+        transitionBuilder: (child, animation) {
+          final curved = CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeOutCubic,
+          );
+          return FadeTransition(
+            opacity: curved,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0.015, 0),
+                end: Offset.zero,
+              ).animate(curved),
+              child: child,
+            ),
+          );
+        },
+        child: switch (_index) {
+          0 => HomeScreen(
+            key: const ValueKey('home'),
+            onViewAll: () => _selectTab(1),
+          ),
+          1 => const ExpenseListScreen(key: ValueKey('expenses')),
+          _ => const AboutScreen(key: ValueKey('about')),
+        },
+      ),
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           boxShadow: [
