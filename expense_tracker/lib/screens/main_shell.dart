@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
 import 'about_screen.dart';
 import 'expense_list_screen.dart';
 import 'home_screen.dart';
@@ -9,7 +10,9 @@ import 'home_screen.dart';
 ///
 /// The body is built from a switch inside an AnimatedSwitcher (rather than an
 /// IndexedStack) so switching tabs recreates the screen and re-reads its data
-/// from SQLite, while still fading smoothly between tabs.
+/// from SQLite. The switcher cross-fades the outgoing tab into the incoming one
+/// while the new tab drifts up and settles into place, replacing the old
+/// instant swap with a smooth transition.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -29,7 +32,7 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 220),
+        duration: AppTheme.pageTransition,
         switchInCurve: Curves.easeOutCubic,
         switchOutCurve: Curves.easeInCubic,
         layoutBuilder: (currentChild, previousChildren) {
@@ -42,18 +45,29 @@ class _MainShellState extends State<MainShell> {
           );
         },
         transitionBuilder: (child, animation) {
-          final curved = CurvedAnimation(
+          final motion = CurvedAnimation(
             parent: animation,
             curve: Curves.easeOutCubic,
+            reverseCurve: Curves.easeInCubic,
           );
+          // Staggered fade: the outgoing tab stays visible for the first
+          // moment, then both tabs cross-fade so the switch never flashes.
+          final fade = CurvedAnimation(
+            parent: animation,
+            curve: const Interval(0.12, 1, curve: Curves.easeOut),
+          );
+
           return FadeTransition(
-            opacity: curved,
+            opacity: fade,
             child: SlideTransition(
               position: Tween<Offset>(
-                begin: const Offset(0.015, 0),
+                begin: const Offset(0, 0.025),
                 end: Offset.zero,
-              ).animate(curved),
-              child: child,
+              ).animate(motion),
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.985, end: 1).animate(motion),
+                child: child,
+              ),
             ),
           );
         },

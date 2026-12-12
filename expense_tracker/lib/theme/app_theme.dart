@@ -18,6 +18,11 @@ class AppTheme {
   static const pressAnimation = Duration(milliseconds: 180);
   static const pressScaleAnimation = Duration(milliseconds: 130);
 
+  /// Shared rhythm for screen-to-screen transitions (tab switches and pushed
+  /// routes). Long enough to read as motion, short enough to still feel snappy.
+  static const pageTransition = Duration(milliseconds: 300);
+  static const pageTransitionReverse = Duration(milliseconds: 240);
+
   static ThemeData get light {
     const scheme = ColorScheme.light(
       primary: AppColors.purple,
