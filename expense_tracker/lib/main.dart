@@ -4,19 +4,24 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
+import 'theme/theme_controller.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Use FFI-based SQLite on desktop platforms (Linux, macOS, Windows).
   // The default sqflite plugin only supports Android and iOS.
   if (!kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.linux ||
-       defaultTargetPlatform == TargetPlatform.macOS ||
-       defaultTargetPlatform == TargetPlatform.windows)) {
+          defaultTargetPlatform == TargetPlatform.macOS ||
+          defaultTargetPlatform == TargetPlatform.windows)) {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   }
+
+  // Resolve the saved light/dark preference before the first frame so the app
+  // never flashes the wrong theme on launch.
+  await ThemeController.instance.load();
 
   runApp(const ExpenseTrackerApp());
 }
@@ -26,11 +31,20 @@ class ExpenseTrackerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Spendly',
-      theme: AppTheme.light,
-      home: const SplashScreen(),
+    return ListenableBuilder(
+      listenable: ThemeController.instance,
+      builder: (context, _) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Spendly',
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: ThemeController.instance.mode,
+          themeAnimationDuration: AppTheme.themeTransition,
+          themeAnimationCurve: Curves.easeOutCubic,
+          home: const SplashScreen(),
+        );
+      },
     );
   }
 }

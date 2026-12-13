@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../utils/page_routes.dart';
@@ -34,7 +34,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.sage,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.xxl),
@@ -66,37 +66,37 @@ class _SplashScreenState extends State<SplashScreen> {
                         width: 88,
                         height: 88,
                         decoration: BoxDecoration(
-                          color: AppColors.purple,
+                          color: context.palette.accent,
                           borderRadius: BorderRadius.circular(28),
-                          boxShadow: AppSpacing.cardShadow,
+                          boxShadow: context.palette.cardShadow,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.account_balance_wallet_rounded,
                           size: 40,
-                          color: AppColors.charcoal,
+                          color: context.palette.onAccent,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xxl),
                       Text(
                         'Spendly',
                         textAlign: TextAlign.center,
-                        style: AppTextStyles.display,
+                        style: context.text.display,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       Text(
                         'Small records, clearer money.',
                         textAlign: TextAlign.center,
-                        style: AppTextStyles.caption,
+                        style: context.text.caption,
                       ),
                     ],
                   ),
                 ),
               ),
               const Spacer(),
-              const Text(
+              Text(
                 'Mobile Development · Final Project',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.captionSmall,
+                style: context.text.captionSmall,
               ),
               const SizedBox(height: AppSpacing.xs),
             ],

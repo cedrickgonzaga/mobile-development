@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
@@ -25,6 +25,8 @@ class EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
+
     return Padding(
       padding: padding,
       child: Column(
@@ -33,19 +35,19 @@ class EmptyState extends StatelessWidget {
           Container(
             width: 64,
             height: 64,
-            decoration: const BoxDecoration(
-              color: AppColors.purple16,
+            decoration: BoxDecoration(
+              color: palette.accentSoft,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, size: 28, color: AppColors.charcoal),
+            child: Icon(icon, size: 28, color: palette.textPrimary),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text(title, textAlign: TextAlign.center, style: AppTextStyles.h3),
+          Text(title, textAlign: TextAlign.center, style: context.text.h3),
           const SizedBox(height: AppSpacing.xs),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: AppTextStyles.caption,
+            style: context.text.caption,
           ),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: AppSpacing.lg),

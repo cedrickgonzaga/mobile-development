@@ -4,7 +4,7 @@ import '../data/budget_service.dart';
 import '../data/database_helper.dart';
 import '../models/expense.dart';
 import '../models/expense_category.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../utils/formatters.dart';
@@ -16,6 +16,7 @@ import '../widgets/category_badge.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/expense_tile.dart';
 import '../widgets/section_header.dart';
+import '../widgets/theme_toggle_button.dart';
 import 'expense_details_screen.dart';
 import 'expense_form_screen.dart';
 
@@ -67,30 +68,26 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _openAdd() async {
-    final saved = await Navigator.of(context).push<bool>(
-      fadeRoute(const ExpenseFormScreen()),
-    );
+    final saved = await Navigator.of(context)
+        .push<bool>(fadeRoute(const ExpenseFormScreen()));
     if (saved != true) return;
     await _load();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Expense added')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Expense added')));
   }
 
   Future<void> _openDetails(Expense expense) async {
     final id = expense.id;
     if (id == null) return;
-    final result = await Navigator.of(context).push<String>(
-      fadeRoute(ExpenseDetailsScreen(expenseId: id)),
-    );
+    final result = await Navigator.of(context)
+        .push<String>(fadeRoute(ExpenseDetailsScreen(expenseId: id)));
     // Always reload: the expense may have been edited or deleted.
     await _load();
     if (!mounted) return;
     if (result == 'deleted') {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Expense deleted')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Expense deleted')));
     }
   }
 
@@ -105,9 +102,8 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted) return;
     await _load();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Monthly budget updated')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Monthly budget updated')));
   }
 
   @override
@@ -124,8 +120,8 @@ class _HomeScreenState extends State<HomeScreen> {
         bottom: false,
         child: RefreshIndicator(
           onRefresh: _load,
-          color: AppColors.purple,
-          backgroundColor: AppColors.white,
+          color: context.palette.accent,
+          backgroundColor: context.palette.surface,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
@@ -138,10 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Center(child: CircularProgressIndicator()),
                 )
               else ...[
-                _BalanceCard(
-                  total: _monthTotal,
-                  count: _monthCount,
-                ),
+                _BalanceCard(total: _monthTotal, count: _monthCount),
                 const SizedBox(height: AppSpacing.md),
                 _BudgetCard(
                   budget: _budget,
@@ -205,32 +198,31 @@ class _HomeHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                Formatters.monthYear(month),
-                style: AppTextStyles.eyebrow,
-              ),
+              Text(Formatters.monthYear(month), style: context.text.eyebrow),
               const SizedBox(height: 6),
-              Text(Formatters.greeting(), style: AppTextStyles.h1),
+              Text(Formatters.greeting(), style: context.text.h1),
               const SizedBox(height: 6),
               Text(
                 'Here\'s how your spending looks.',
-                style: AppTextStyles.caption,
+                style: context.text.caption,
               ),
             ],
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
         Material(
-          color: AppColors.white,
+          color: context.palette.surface,
           shape: const CircleBorder(),
           clipBehavior: Clip.antiAlias,
           child: IconButton(
             onPressed: onEditBudget,
             tooltip: 'Edit monthly budget',
             icon: const Icon(Icons.tune_rounded, size: 20),
-            color: AppColors.charcoal,
+            color: context.palette.textPrimary,
           ),
         ),
+        const SizedBox(width: AppSpacing.sm),
+        const ThemeToggleButton(),
       ],
     );
   }
@@ -251,29 +243,29 @@ class _BalanceCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('SPENT THIS MONTH', style: AppTextStyles.eyebrow),
+              Text('SPENT THIS MONTH', style: context.text.eyebrow),
               const Spacer(),
               Container(
                 width: 36,
                 height: 36,
-                decoration: const BoxDecoration(
-                  color: AppColors.purple16,
+                decoration: BoxDecoration(
+                  color: context.palette.accentSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.account_balance_wallet_rounded,
                   size: 18,
-                  color: AppColors.charcoal,
+                  color: context.palette.textPrimary,
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(Formatters.peso(total), style: AppTextStyles.amount),
+          Text(Formatters.peso(total), style: context.text.amount),
           const SizedBox(height: AppSpacing.xs),
           Text(
             count == 1 ? '1 expense recorded' : '$count expenses recorded',
-            style: AppTextStyles.caption,
+            style: context.text.caption,
           ),
         ],
       ),
@@ -306,38 +298,38 @@ class _BudgetCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('Monthly budget', style: AppTextStyles.caption),
+              Text('Monthly budget', style: context.text.caption),
               const Spacer(),
-              const Icon(
+              Icon(
                 Icons.edit_rounded,
                 size: 15,
-                color: AppColors.muted,
+                color: context.palette.textSecondary,
               ),
             ],
           ),
           const SizedBox(height: 4),
-          Text(Formatters.peso(budget), style: AppTextStyles.h2),
+          Text(Formatters.peso(budget), style: context.text.h2),
           if (isOver) ...[
             const SizedBox(height: AppSpacing.md),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.yellow24,
+                color: context.palette.warningSoft,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.warning_amber_rounded,
                     size: 16,
-                    color: AppColors.charcoal,
+                    color: context.palette.textPrimary,
                   ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       'Over budget by ${Formatters.peso(remaining.abs())}',
-                      style: AppTextStyles.caption.copyWith(
-                        color: AppColors.charcoal,
+                      style: context.text.caption.copyWith(
+                        color: context.palette.textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -352,9 +344,9 @@ class _BudgetCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: ratio,
               minHeight: 8,
-              backgroundColor: AppColors.charcoal08,
+              backgroundColor: context.palette.border,
               valueColor: AlwaysStoppedAnimation<Color>(
-                isOver ? AppColors.yellow : AppColors.purple,
+                isOver ? context.palette.warning : context.palette.accent,
               ),
             ),
           ),
@@ -365,12 +357,12 @@ class _BudgetCard extends StatelessWidget {
                 isOver
                     ? 'Spent ${Formatters.peso(spent)}'
                     : '${Formatters.peso(remaining)} left',
-                style: AppTextStyles.captionSmall,
+                style: context.text.captionSmall,
               ),
               const Spacer(),
               Text(
                 Formatters.percent(percentUsed),
-                style: AppTextStyles.captionSmall.copyWith(
+                style: context.text.captionSmall.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -394,16 +386,16 @@ class _CategoryBreakdown extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
         child: Row(
           children: [
-            const Icon(
+            Icon(
               Icons.pie_chart_outline_rounded,
               size: 20,
-              color: AppColors.muted,
+              color: context.palette.textSecondary,
             ),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
                 'No category totals yet — add an expense to see the breakdown.',
-                style: AppTextStyles.caption,
+                style: context.text.caption,
               ),
             ),
           ],
@@ -429,7 +421,7 @@ class _CategoryBreakdown extends StatelessWidget {
                   Expanded(
                     child: Text(
                       entries[i].key.label,
-                      style: AppTextStyles.bodyMedium,
+                      style: context.text.bodyMedium,
                     ),
                   ),
                   Column(
@@ -437,14 +429,14 @@ class _CategoryBreakdown extends StatelessWidget {
                     children: [
                       Text(
                         Formatters.peso(entries[i].value),
-                        style: AppTextStyles.amountSmall,
+                        style: context.text.amountSmall,
                       ),
                       const SizedBox(height: 2),
                       Text(
                         overall == 0
                             ? '0%'
                             : Formatters.percent(entries[i].value / overall),
-                        style: AppTextStyles.captionSmall,
+                        style: context.text.captionSmall,
                       ),
                     ],
                   ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
-import '../theme/app_spacing.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_theme.dart';
 
 /// The white, 24px-radius card used by every screen.
@@ -41,17 +40,25 @@ class _AppCardState extends State<AppCard> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final radius = BorderRadius.circular(AppTheme.cardRadius);
-    final baseColor = widget.color ?? AppColors.white;
+    final baseColor = widget.color ?? palette.surface;
     final cardColor = _pressed
-        ? Color.alphaBlend(AppColors.purple10, baseColor)
+        ? Color.alphaBlend(palette.accentFaint, baseColor)
         : baseColor;
 
     final card = Container(
       decoration: BoxDecoration(
         borderRadius: radius,
-        boxShadow: widget.shadow ? AppSpacing.cardShadow : null,
+        boxShadow: widget.shadow ? palette.cardShadow : null,
       ),
+      foregroundDecoration: isDark
+          ? BoxDecoration(
+              borderRadius: radius,
+              border: Border.all(color: palette.border),
+            )
+          : null,
       child: Material(
         color: cardColor,
         animationDuration: AppTheme.pressAnimation,
@@ -61,10 +68,10 @@ class _AppCardState extends State<AppCard> {
         child: InkWell(
           onTap: widget.onTap,
           onHighlightChanged: widget.onTap == null ? null : _setPressed,
-          splashColor: AppColors.purple16,
+          splashColor: palette.accentSoft,
           highlightColor: Colors.transparent,
-          hoverColor: AppColors.purple10,
-          focusColor: AppColors.purple10,
+          hoverColor: palette.accentFaint,
+          focusColor: palette.accentFaint,
           child: Padding(padding: widget.padding, child: widget.child),
         ),
       ),

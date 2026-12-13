@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/app_card.dart';
@@ -35,13 +35,13 @@ class AboutScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
           children: [
-            Text('THE PROJECT', style: AppTextStyles.eyebrow),
+            Text('THE PROJECT', style: context.text.eyebrow),
             const SizedBox(height: 6),
-            Text('About', style: AppTextStyles.h1),
+            Text('About', style: context.text.h1),
             const SizedBox(height: 6),
             Text(
               'A local-first expense tracker for everyday spending.',
-              style: AppTextStyles.caption,
+              style: context.text.caption,
             ),
             const SizedBox(height: AppSpacing.xl),
 
@@ -53,19 +53,19 @@ class AboutScreen extends StatelessWidget {
                     width: 64,
                     height: 64,
                     decoration: BoxDecoration(
-                      color: AppColors.purple,
+                      color: context.palette.accent,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.account_balance_wallet_rounded,
                       size: 30,
-                      color: AppColors.charcoal,
+                      color: context.palette.onAccent,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                  Text('Spendly', style: AppTextStyles.h2),
+                  Text('Spendly', style: context.text.h2),
                   const SizedBox(height: 4),
-                  Text('Version $_version', style: AppTextStyles.caption),
+                  Text('Version $_version', style: context.text.caption),
                   const SizedBox(height: AppSpacing.sm),
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -73,12 +73,12 @@ class AboutScreen extends StatelessWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.sage,
+                      color: context.palette.surfaceMuted,
                       borderRadius: BorderRadius.circular(99),
                     ),
                     child: Text(
                       'Flutter · Dart · SQLite',
-                      style: AppTextStyles.captionSmall.copyWith(
+                      style: context.text.captionSmall.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -92,7 +92,7 @@ class AboutScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('HOW TO USE', style: AppTextStyles.eyebrow),
+                  Text('HOW TO USE', style: context.text.eyebrow),
                   const SizedBox(height: AppSpacing.md),
                   for (var i = 0; i < _steps.length; i++) ...[
                     if (i > 0) const SizedBox(height: AppSpacing.md),
@@ -103,21 +103,21 @@ class AboutScreen extends StatelessWidget {
                           width: 24,
                           height: 24,
                           alignment: Alignment.center,
-                          decoration: const BoxDecoration(
-                            color: AppColors.purple16,
+                          decoration: BoxDecoration(
+                            color: context.palette.accentSoft,
                             shape: BoxShape.circle,
                           ),
                           child: Text(
                             '${i + 1}',
-                            style: AppTextStyles.captionSmall.copyWith(
+                            style: context.text.captionSmall.copyWith(
                               fontWeight: FontWeight.w700,
-                              color: AppColors.charcoal,
+                              color: context.palette.textPrimary,
                             ),
                           ),
                         ),
                         const SizedBox(width: AppSpacing.md),
                         Expanded(
-                          child: Text(_steps[i], style: AppTextStyles.body),
+                          child: Text(_steps[i], style: context.text.body),
                         ),
                       ],
                     ),
@@ -134,14 +134,14 @@ class AboutScreen extends StatelessWidget {
                   Container(
                     width: 40,
                     height: 40,
-                    decoration: const BoxDecoration(
-                      color: AppColors.teal16,
+                    decoration: BoxDecoration(
+                      color: context.palette.positiveSoft,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.lock_outline_rounded,
                       size: 18,
-                      color: AppColors.charcoal,
+                      color: context.palette.textPrimary,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),
@@ -149,14 +149,16 @@ class AboutScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Your data stays on your device',
-                            style: AppTextStyles.h3),
+                        Text(
+                          'Your data stays on your device',
+                          style: context.text.h3,
+                        ),
                         const SizedBox(height: 4),
                         Text(
                           'Expenses are saved in a local SQLite database and '
                           'the budget in device preferences. Nothing is sent '
                           'online and the app works without internet.',
-                          style: AppTextStyles.caption,
+                          style: context.text.caption,
                         ),
                       ],
                     ),
@@ -173,7 +175,7 @@ class AboutScreen extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(top: 12, bottom: 4),
-                    child: Text('THE TEAM', style: AppTextStyles.eyebrow),
+                    child: Text('THE TEAM', style: context.text.eyebrow),
                   ),
                   for (var i = 0; i < _team.length; i++) ...[
                     if (i > 0) const Divider(height: 1),
@@ -187,12 +189,12 @@ class AboutScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   _team[i].$1,
-                                  style: AppTextStyles.bodyStrong,
+                                  style: context.text.bodyStrong,
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   _team[i].$2,
-                                  style: AppTextStyles.captionSmall,
+                                  style: context.text.captionSmall,
                                 ),
                               ],
                             ),
@@ -208,7 +210,7 @@ class AboutScreen extends StatelessWidget {
             Center(
               child: Text(
                 'Mobile Development · Final Project',
-                style: AppTextStyles.captionSmall,
+                style: context.text.captionSmall,
               ),
             ),
           ],

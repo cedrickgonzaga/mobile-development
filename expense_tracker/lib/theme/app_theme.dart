@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'app_colors.dart';
+import 'app_palette.dart';
 import 'app_text_styles.dart';
 
 /// Material 3 theme built from the palette and type scale.
+///
+/// Both brightnesses share one builder, so every control keeps the same shape,
+/// motion and spacing — only the semantic colours change.
 class AppTheme {
   AppTheme._();
 
@@ -23,73 +26,91 @@ class AppTheme {
   static const pageTransition = Duration(milliseconds: 300);
   static const pageTransitionReverse = Duration(milliseconds: 240);
 
-  static ThemeData get light {
-    const scheme = ColorScheme.light(
-      primary: AppColors.purple,
-      onPrimary: AppColors.charcoal,
-      primaryContainer: AppColors.purple16,
-      onPrimaryContainer: AppColors.charcoal,
-      secondary: AppColors.teal,
-      onSecondary: AppColors.charcoal,
-      secondaryContainer: AppColors.teal16,
-      onSecondaryContainer: AppColors.charcoal,
-      tertiary: AppColors.yellow,
-      onTertiary: AppColors.charcoal,
-      tertiaryContainer: AppColors.yellow24,
-      onTertiaryContainer: AppColors.charcoal,
-      error: AppColors.danger,
-      onError: AppColors.white,
-      surface: AppColors.white,
-      onSurface: AppColors.charcoal,
-      onSurfaceVariant: AppColors.muted,
-      outline: AppColors.charcoal08,
-      outlineVariant: AppColors.charcoal08,
-      shadow: AppColors.charcoal,
-      scrim: AppColors.charcoal,
-      inverseSurface: AppColors.charcoal,
-      onInverseSurface: AppColors.white,
-      inversePrimary: AppColors.purple,
+  /// How long the colour cross-fade between light and dark mode takes.
+  static const themeTransition = Duration(milliseconds: 300);
+
+  static ThemeData get light => _build(AppPalette.light, Brightness.light);
+
+  static ThemeData get dark => _build(AppPalette.dark, Brightness.dark);
+
+  static ThemeData _build(AppPalette palette, Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+
+    final scheme = ColorScheme(
+      brightness: brightness,
+      primary: palette.accent,
+      onPrimary: palette.onAccent,
+      primaryContainer: palette.accentSoft,
+      onPrimaryContainer: palette.textPrimary,
+      secondary: palette.positive,
+      onSecondary: palette.onAccent,
+      secondaryContainer: palette.positiveSoft,
+      onSecondaryContainer: palette.textPrimary,
+      tertiary: palette.warning,
+      onTertiary: palette.onAccent,
+      tertiaryContainer: palette.warningSoft,
+      onTertiaryContainer: palette.textPrimary,
+      error: palette.danger,
+      onError: palette.onDanger,
+      surface: palette.surface,
+      onSurface: palette.textPrimary,
+      onSurfaceVariant: palette.textSecondary,
+      outline: palette.border,
+      outlineVariant: palette.border,
+      shadow: palette.shadow,
+      scrim: Colors.black,
+      inverseSurface: palette.snackbar,
+      onInverseSurface: palette.onSnackbar,
+      inversePrimary: palette.accent,
     );
 
-    final textTheme = const TextTheme(
-      displayLarge: AppTextStyles.display,
-      displayMedium: AppTextStyles.h1,
-      displaySmall: AppTextStyles.h1,
-      headlineLarge: AppTextStyles.h1,
-      headlineMedium: AppTextStyles.h2,
-      headlineSmall: AppTextStyles.h3,
-      titleLarge: AppTextStyles.h3,
-      titleMedium: AppTextStyles.bodyStrong,
-      titleSmall: AppTextStyles.bodyMedium,
-      bodyLarge: AppTextStyles.body,
-      bodyMedium: AppTextStyles.bodyMedium,
-      bodySmall: AppTextStyles.caption,
-      labelLarge: AppTextStyles.bodyStrong,
-      labelMedium: AppTextStyles.caption,
-      labelSmall: AppTextStyles.captionSmall,
+    final textTheme = TextTheme(
+      displayLarge: AppTextStyles.display.copyWith(color: palette.textPrimary),
+      displayMedium: AppTextStyles.h1.copyWith(color: palette.textPrimary),
+      displaySmall: AppTextStyles.h1.copyWith(color: palette.textPrimary),
+      headlineLarge: AppTextStyles.h1.copyWith(color: palette.textPrimary),
+      headlineMedium: AppTextStyles.h2.copyWith(color: palette.textPrimary),
+      headlineSmall: AppTextStyles.h3.copyWith(color: palette.textPrimary),
+      titleLarge: AppTextStyles.h3.copyWith(color: palette.textPrimary),
+      titleMedium: AppTextStyles.bodyStrong.copyWith(
+        color: palette.textPrimary,
+      ),
+      titleSmall: AppTextStyles.bodyMedium.copyWith(color: palette.textPrimary),
+      bodyLarge: AppTextStyles.body.copyWith(color: palette.textPrimary),
+      bodyMedium: AppTextStyles.bodyMedium.copyWith(color: palette.textPrimary),
+      bodySmall: AppTextStyles.caption.copyWith(color: palette.textSecondary),
+      labelLarge: AppTextStyles.bodyStrong.copyWith(color: palette.textPrimary),
+      labelMedium: AppTextStyles.caption.copyWith(color: palette.textSecondary),
+      labelSmall: AppTextStyles.captionSmall.copyWith(
+        color: palette.textSecondary,
+      ),
     ).apply(fontFamily: fontFamily);
 
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
       colorScheme: scheme,
       fontFamily: fontFamily,
-      scaffoldBackgroundColor: AppColors.sage,
+      scaffoldBackgroundColor: palette.background,
       textTheme: textTheme,
       visualDensity: VisualDensity.standard,
+      extensions: <ThemeExtension<dynamic>>[palette],
 
       appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
+        backgroundColor: palette.background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        titleTextStyle: AppTextStyles.h2,
-        iconTheme: const IconThemeData(color: AppColors.charcoal, size: 22),
-        systemOverlayStyle: SystemUiOverlayStyle.dark,
+        titleTextStyle: AppTextStyles.h2.copyWith(color: palette.textPrimary),
+        iconTheme: IconThemeData(color: palette.textPrimary, size: 22),
+        systemOverlayStyle: isDark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
       ),
 
       cardTheme: CardThemeData(
-        color: AppColors.white,
+        color: palette.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
@@ -103,18 +124,18 @@ class AppTheme {
           animationDuration: pressAnimation,
           backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
           backgroundBuilder: _animatedBackground(
-            base: AppColors.charcoal,
-            pressed: AppColors.purple,
-            hovered: AppColors.charcoalPressed,
-            focused: AppColors.charcoalPressed,
-            disabled: AppColors.charcoal45,
+            base: palette.buttonBase,
+            pressed: palette.buttonPressedBase,
+            hovered: palette.buttonHoverBase,
+            focused: palette.buttonHoverBase,
+            disabled: palette.disabledFill,
           ),
           foregroundColor: _animatedColor(
-            base: AppColors.white,
-            pressed: AppColors.charcoal,
-            hovered: AppColors.white,
-            focused: AppColors.white,
-            disabled: AppColors.white70,
+            base: palette.buttonForeground,
+            pressed: palette.buttonPressedForeground,
+            hovered: palette.buttonForeground,
+            focused: palette.buttonForeground,
+            disabled: palette.disabledOnAccent,
           ),
           overlayColor: const WidgetStatePropertyAll(Colors.transparent),
           elevation: const WidgetStatePropertyAll(0),
@@ -140,18 +161,18 @@ class AppTheme {
         style: ButtonStyle(
           animationDuration: pressAnimation,
           foregroundColor: _animatedColor(
-            base: AppColors.charcoal,
-            pressed: AppColors.charcoal,
-            hovered: AppColors.charcoal,
-            focused: AppColors.charcoal,
-            disabled: AppColors.muted,
+            base: palette.textPrimary,
+            pressed: palette.textPrimary,
+            hovered: palette.textPrimary,
+            focused: palette.textPrimary,
+            disabled: palette.disabled,
           ),
           backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
           backgroundBuilder: _animatedBackground(
             base: Colors.transparent,
-            pressed: AppColors.purple16,
-            hovered: AppColors.purple10,
-            focused: AppColors.purple10,
+            pressed: palette.accentSoft,
+            hovered: palette.accentFaint,
+            focused: palette.accentFaint,
             disabled: Colors.transparent,
           ),
           overlayColor: const WidgetStatePropertyAll(Colors.transparent),
@@ -160,10 +181,10 @@ class AppTheme {
             EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           ),
           side: _animatedSide(
-            base: const BorderSide(color: AppColors.charcoal08),
-            pressed: const BorderSide(color: AppColors.purple, width: 1.2),
-            focused: const BorderSide(color: AppColors.purple, width: 1.2),
-            disabled: const BorderSide(color: AppColors.charcoal04),
+            base: BorderSide(color: palette.border),
+            pressed: BorderSide(color: palette.accent, width: 1.2),
+            focused: BorderSide(color: palette.accent, width: 1.2),
+            disabled: BorderSide(color: palette.borderFaint),
           ),
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
@@ -183,18 +204,18 @@ class AppTheme {
         style: ButtonStyle(
           animationDuration: pressAnimation,
           foregroundColor: _animatedColor(
-            base: AppColors.charcoal,
-            pressed: AppColors.charcoal,
-            hovered: AppColors.charcoal,
-            focused: AppColors.charcoal,
-            disabled: AppColors.muted,
+            base: palette.textPrimary,
+            pressed: palette.textPrimary,
+            hovered: palette.textPrimary,
+            focused: palette.textPrimary,
+            disabled: palette.disabled,
           ),
           backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
           backgroundBuilder: _animatedBackground(
             base: Colors.transparent,
-            pressed: AppColors.purple10,
-            hovered: AppColors.charcoal04,
-            focused: AppColors.charcoal04,
+            pressed: palette.accentFaint,
+            hovered: palette.borderFaint,
+            focused: palette.borderFaint,
             disabled: Colors.transparent,
           ),
           overlayColor: const WidgetStatePropertyAll(Colors.transparent),
@@ -216,18 +237,18 @@ class AppTheme {
         style: ButtonStyle(
           animationDuration: pressAnimation,
           foregroundColor: _animatedColor(
-            base: AppColors.charcoal,
-            pressed: AppColors.charcoal,
-            hovered: AppColors.charcoal,
-            focused: AppColors.charcoal,
-            disabled: AppColors.muted,
+            base: palette.textPrimary,
+            pressed: palette.textPrimary,
+            hovered: palette.textPrimary,
+            focused: palette.textPrimary,
+            disabled: palette.disabled,
           ),
           backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
           backgroundBuilder: _animatedBackground(
             base: Colors.transparent,
-            pressed: AppColors.purple16,
-            hovered: AppColors.purple10,
-            focused: AppColors.purple10,
+            pressed: palette.accentSoft,
+            hovered: palette.accentFaint,
+            focused: palette.accentFaint,
             disabled: Colors.transparent,
           ),
           overlayColor: const WidgetStatePropertyAll(Colors.transparent),
@@ -236,48 +257,55 @@ class AppTheme {
 
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
-        hintStyle: AppTextStyles.body.copyWith(color: AppColors.muted),
-        labelStyle: AppTextStyles.caption,
+        fillColor: palette.inputFill,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 18,
+        ),
+        hintStyle: AppTextStyles.body.copyWith(color: palette.textSecondary),
+        labelStyle: AppTextStyles.caption.copyWith(
+          color: palette.textSecondary,
+        ),
         floatingLabelStyle: AppTextStyles.captionSmall.copyWith(
-          color: AppColors.muted,
+          color: palette.textSecondary,
         ),
         errorStyle: AppTextStyles.captionSmall.copyWith(
-          color: AppColors.danger,
+          color: palette.danger,
           fontWeight: FontWeight.w500,
         ),
-        helperStyle: AppTextStyles.captionSmall,
+        helperStyle: AppTextStyles.captionSmall.copyWith(
+          color: palette.textSecondary,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(fieldRadius),
-          borderSide: const BorderSide(color: AppColors.charcoal08),
+          borderSide: BorderSide(color: palette.border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(fieldRadius),
-          borderSide: const BorderSide(color: AppColors.charcoal08),
+          borderSide: BorderSide(color: palette.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(fieldRadius),
-          borderSide: const BorderSide(color: AppColors.purple, width: 1.6),
+          borderSide: BorderSide(color: palette.accent, width: 1.6),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(fieldRadius),
-          borderSide: const BorderSide(color: AppColors.danger, width: 1.2),
+          borderSide: BorderSide(color: palette.danger, width: 1.2),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(fieldRadius),
-          borderSide: const BorderSide(color: AppColors.danger, width: 1.6),
+          borderSide: BorderSide(color: palette.danger, width: 1.6),
         ),
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(fieldRadius),
-          borderSide: const BorderSide(color: AppColors.charcoal04),
+          borderSide: BorderSide(color: palette.borderFaint),
         ),
       ),
 
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.white,
+        backgroundColor: palette.surface,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: AppColors.purple16,
+        indicatorColor: palette.accentSoft,
         elevation: 0,
         height: 70,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
@@ -285,35 +313,37 @@ class AppTheme {
           final selected = states.contains(WidgetState.selected);
           return IconThemeData(
             size: 22,
-            color: selected ? AppColors.charcoal : AppColors.muted,
+            color: selected ? palette.textPrimary : palette.textSecondary,
           );
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return AppTextStyles.captionSmall.copyWith(
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? AppColors.charcoal : AppColors.muted,
+            color: selected ? palette.textPrimary : palette.textSecondary,
             letterSpacing: 0.2,
           );
         }),
       ),
 
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.purple,
-        foregroundColor: AppColors.charcoal,
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: palette.accent,
+        foregroundColor: palette.onAccent,
         elevation: 0,
         focusElevation: 0,
         hoverElevation: 0,
         highlightElevation: 0,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(18)),
         ),
       ),
 
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: AppColors.charcoal,
-        contentTextStyle: AppTextStyles.body.copyWith(color: AppColors.white),
-        actionTextColor: AppColors.yellow,
+        backgroundColor: palette.snackbar,
+        contentTextStyle: AppTextStyles.body.copyWith(
+          color: palette.onSnackbar,
+        ),
+        actionTextColor: palette.warning,
         behavior: SnackBarBehavior.floating,
         elevation: 0,
         insetPadding: const EdgeInsets.fromLTRB(20, 0, 20, 88),
@@ -321,140 +351,145 @@ class AppTheme {
       ),
 
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.white,
+        backgroundColor: palette.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-        titleTextStyle: AppTextStyles.h2,
-        contentTextStyle: AppTextStyles.body.copyWith(color: AppColors.muted),
+        titleTextStyle: AppTextStyles.h2.copyWith(color: palette.textPrimary),
+        contentTextStyle: AppTextStyles.body.copyWith(
+          color: palette.textSecondary,
+        ),
       ),
 
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.white,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: palette.surface,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
-        dragHandleColor: AppColors.charcoal08,
-        shape: RoundedRectangleBorder(
+        dragHandleColor: palette.border,
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
       ),
 
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.white,
-        selectedColor: AppColors.purple16,
-        disabledColor: AppColors.charcoal04,
-        side: const BorderSide(color: AppColors.charcoal08),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        backgroundColor: palette.surface,
+        selectedColor: palette.accentSoft,
+        disabledColor: palette.borderFaint,
+        side: BorderSide(color: palette.border),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         labelStyle: AppTextStyles.caption.copyWith(
           fontWeight: FontWeight.w600,
-          color: AppColors.charcoal,
+          color: palette.textPrimary,
         ),
         secondaryLabelStyle: AppTextStyles.caption.copyWith(
           fontWeight: FontWeight.w700,
-          color: AppColors.charcoal,
+          color: palette.textPrimary,
         ),
         showCheckmark: false,
         elevation: 0,
         pressElevation: 0,
       ),
 
-      dividerTheme: const DividerThemeData(
-        color: AppColors.charcoal08,
+      dividerTheme: DividerThemeData(
+        color: palette.border,
         thickness: 1,
         space: 1,
       ),
 
-      listTileTheme: const ListTileThemeData(
-        iconColor: AppColors.charcoal,
-        textColor: AppColors.charcoal,
-        contentPadding: EdgeInsets.symmetric(horizontal: 20),
+      listTileTheme: ListTileThemeData(
+        iconColor: palette.textPrimary,
+        textColor: palette.textPrimary,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20),
       ),
 
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.purple,
-        linearTrackColor: AppColors.charcoal08,
-        circularTrackColor: AppColors.charcoal08,
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: palette.accent,
+        linearTrackColor: palette.border,
+        circularTrackColor: palette.border,
       ),
 
       datePickerTheme: DatePickerThemeData(
-        backgroundColor: AppColors.white,
+        backgroundColor: palette.surface,
         surfaceTintColor: Colors.transparent,
-        headerBackgroundColor: AppColors.purple16,
-        headerForegroundColor: AppColors.charcoal,
-        dividerColor: AppColors.charcoal08,
+        headerBackgroundColor: palette.accentSoft,
+        headerForegroundColor: palette.textPrimary,
+        dividerColor: palette.border,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
         weekdayStyle: AppTextStyles.captionSmall.copyWith(
+          color: palette.textSecondary,
           fontWeight: FontWeight.w700,
         ),
-        dayStyle: AppTextStyles.bodyMedium,
-        todayForegroundColor: const WidgetStatePropertyAll(AppColors.charcoal),
-        todayBorder: const BorderSide(color: AppColors.purple),
-        yearStyle: AppTextStyles.caption,
+        dayStyle: AppTextStyles.bodyMedium.copyWith(color: palette.textPrimary),
+        todayForegroundColor: WidgetStatePropertyAll(palette.textPrimary),
+        todayBorder: BorderSide(color: palette.accent),
+        yearStyle: AppTextStyles.caption.copyWith(color: palette.textSecondary),
       ),
 
-      textSelectionTheme: const TextSelectionThemeData(
-        cursorColor: AppColors.purple,
-        selectionColor: AppColors.purple16,
-        selectionHandleColor: AppColors.purple,
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: palette.accent,
+        selectionColor: palette.accentSoft,
+        selectionHandleColor: palette.accent,
       ),
 
-      splashColor: AppColors.charcoal04,
+      splashColor: palette.splash,
       highlightColor: Colors.transparent,
     );
   }
 
   /// Destructive filled button with the same press animation as the main
   /// `FilledButton` theme, just in the danger colour.
-  static final ButtonStyle dangerFilledButtonStyle = ButtonStyle(
-    animationDuration: pressAnimation,
-    backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
-    backgroundBuilder: _animatedBackground(
-      base: AppColors.danger,
-      pressed: AppColors.dangerPressed,
-      hovered: AppColors.dangerPressed,
-      focused: AppColors.dangerPressed,
-      disabled: AppColors.danger.withValues(alpha: 0.45),
-    ),
-    foregroundColor: _animatedColor(
-      base: AppColors.white,
-      pressed: AppColors.white,
-      hovered: AppColors.white,
-      focused: AppColors.white,
-      disabled: AppColors.white70,
-    ),
-    overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-  );
+  static ButtonStyle dangerFilledButtonStyle(AppPalette palette) {
+    return ButtonStyle(
+      animationDuration: pressAnimation,
+      backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+      backgroundBuilder: _animatedBackground(
+        base: palette.danger,
+        pressed: palette.dangerPressed,
+        hovered: palette.dangerPressed,
+        focused: palette.dangerPressed,
+        disabled: palette.danger.withValues(alpha: 0.45),
+      ),
+      foregroundColor: _animatedColor(
+        base: palette.onDanger,
+        pressed: palette.onDanger,
+        hovered: palette.onDanger,
+        focused: palette.onDanger,
+        disabled: palette.onDanger.withValues(alpha: 0.7),
+      ),
+      overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+    );
+  }
 
   /// Destructive outlined button with a soft danger wash on press.
-  static final ButtonStyle dangerOutlinedButtonStyle = ButtonStyle(
-    animationDuration: pressAnimation,
-    foregroundColor: _animatedColor(
-      base: AppColors.danger,
-      pressed: AppColors.danger,
-      hovered: AppColors.danger,
-      focused: AppColors.danger,
-      disabled: AppColors.muted,
-    ),
-    backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
-    backgroundBuilder: _animatedBackground(
-      base: Colors.transparent,
-      pressed: AppColors.danger16,
-      hovered: AppColors.danger10,
-      focused: AppColors.danger10,
-      disabled: Colors.transparent,
-    ),
-    side: _animatedSide(
-      base: BorderSide(color: AppColors.danger.withValues(alpha: 0.35)),
-      pressed: const BorderSide(color: AppColors.danger, width: 1.2),
-      focused: const BorderSide(color: AppColors.danger, width: 1.2),
-      disabled: BorderSide(color: AppColors.danger.withValues(alpha: 0.15)),
-    ),
-    overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-  );
+  static ButtonStyle dangerOutlinedButtonStyle(AppPalette palette) {
+    return ButtonStyle(
+      animationDuration: pressAnimation,
+      foregroundColor: _animatedColor(
+        base: palette.danger,
+        pressed: palette.danger,
+        hovered: palette.danger,
+        focused: palette.danger,
+        disabled: palette.disabled,
+      ),
+      backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+      backgroundBuilder: _animatedBackground(
+        base: Colors.transparent,
+        pressed: palette.dangerSoft,
+        hovered: palette.dangerFaint,
+        focused: palette.dangerFaint,
+        disabled: Colors.transparent,
+      ),
+      side: _animatedSide(
+        base: BorderSide(color: palette.danger.withValues(alpha: 0.35)),
+        pressed: BorderSide(color: palette.danger, width: 1.2),
+        focused: BorderSide(color: palette.danger, width: 1.2),
+        disabled: BorderSide(color: palette.danger.withValues(alpha: 0.15)),
+      ),
+      overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+    );
+  }
 }
 
 /// Resolves a colour for each Material state, so background and foreground

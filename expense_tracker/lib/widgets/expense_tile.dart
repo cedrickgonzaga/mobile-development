@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/expense.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/app_theme.dart';
@@ -38,22 +38,23 @@ class _ExpenseTileState extends State<ExpenseTile> {
   @override
   Widget build(BuildContext context) {
     final expense = widget.expense;
+    final palette = context.palette;
 
     return AnimatedContainer(
       duration: AppTheme.pressAnimation,
       curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
-        color: _pressed ? AppColors.purple10 : Colors.transparent,
+        color: _pressed ? palette.accentFaint : Colors.transparent,
         borderRadius: _radius,
       ),
       child: InkWell(
         onTap: widget.onTap,
         onHighlightChanged: widget.onTap == null ? null : _setPressed,
         borderRadius: _radius,
-        splashColor: AppColors.purple16,
+        splashColor: palette.accentSoft,
         highlightColor: Colors.transparent,
-        hoverColor: AppColors.purple10,
-        focusColor: AppColors.purple10,
+        hoverColor: palette.accentFaint,
+        focusColor: palette.accentFaint,
         child: Padding(
           padding: widget.padding,
           child: Row(
@@ -68,7 +69,7 @@ class _ExpenseTileState extends State<ExpenseTile> {
                       expense.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     const SizedBox(height: 3),
                     Text(
@@ -76,7 +77,7 @@ class _ExpenseTileState extends State<ExpenseTile> {
                       '${Formatters.date(expense.date)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.caption,
+                      style: context.text.caption,
                     ),
                   ],
                 ),
@@ -84,7 +85,7 @@ class _ExpenseTileState extends State<ExpenseTile> {
               const SizedBox(width: AppSpacing.sm),
               Text(
                 Formatters.peso(expense.amount),
-                style: AppTextStyles.amountSmall,
+                style: context.text.amountSmall,
               ),
             ],
           ),

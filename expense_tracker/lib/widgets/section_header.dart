@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
@@ -20,7 +21,7 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: Text(title, style: AppTextStyles.h3)),
+        Expanded(child: Text(title, style: context.text.h3)),
         if (actionLabel != null && onAction != null)
           TextButton(
             onPressed: onAction,
@@ -30,10 +31,13 @@ class SectionHeader extends StatelessWidget {
                 vertical: AppSpacing.xs,
               ),
             ),
-            child: Text(actionLabel!, style: AppTextStyles.caption.copyWith(
-              color: AppTextStyles.h3.color,
-              fontWeight: FontWeight.w600,
-            )),
+            child: Text(
+              actionLabel!,
+              style: context.text.caption.copyWith(
+                color: context.palette.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
       ],
     );

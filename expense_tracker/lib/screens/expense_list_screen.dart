@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/database_helper.dart';
 import '../models/expense.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../utils/formatters.dart';
@@ -42,29 +42,25 @@ class _ExpenseListScreenState extends State<ExpenseListScreen> {
   }
 
   Future<void> _openAdd() async {
-    final saved = await Navigator.of(context).push<bool>(
-      fadeRoute(const ExpenseFormScreen()),
-    );
+    final saved = await Navigator.of(context)
+        .push<bool>(fadeRoute(const ExpenseFormScreen()));
     if (saved != true) return;
     await _load();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Expense added')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Expense added')));
   }
 
   Future<void> _openDetails(Expense expense) async {
     final id = expense.id;
     if (id == null) return;
-    final result = await Navigator.of(context).push<String>(
-      fadeRoute(ExpenseDetailsScreen(expenseId: id)),
-    );
+    final result = await Navigator.of(context)
+        .push<String>(fadeRoute(ExpenseDetailsScreen(expenseId: id)));
     await _load();
     if (!mounted) return;
     if (result == 'deleted') {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Expense deleted')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Expense deleted')));
     }
   }
 
@@ -99,23 +95,23 @@ class _ExpenseListScreenState extends State<ExpenseListScreen> {
             ? const Center(child: CircularProgressIndicator())
             : RefreshIndicator(
                 onRefresh: _load,
-                color: AppColors.purple,
-                backgroundColor: AppColors.white,
+                color: context.palette.accent,
+                backgroundColor: context.palette.surface,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
                   children: [
-                    Text('ALL RECORDS', style: AppTextStyles.eyebrow),
+                    Text('ALL RECORDS', style: context.text.eyebrow),
                     const SizedBox(height: 6),
-                    Text('Expenses', style: AppTextStyles.h1),
+                    Text('Expenses', style: context.text.h1),
                     const SizedBox(height: 6),
                     Text(
                       _expenses.isEmpty
                           ? 'Nothing recorded yet.'
                           : '${_expenses.length} '
-                              '${_expenses.length == 1 ? 'expense' : 'expenses'}'
-                              ' · ${Formatters.peso(total)} total',
-                      style: AppTextStyles.caption,
+                                '${_expenses.length == 1 ? 'expense' : 'expenses'}'
+                                ' · ${Formatters.peso(total)} total',
+                      style: context.text.caption,
                     ),
                     const SizedBox(height: AppSpacing.xl),
                     if (_expenses.isEmpty)
@@ -169,9 +165,9 @@ class _DayGroup extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.sm, top: 4),
           child: Row(
             children: [
-              Text(Formatters.dayHeader(day), style: AppTextStyles.eyebrow),
+              Text(Formatters.dayHeader(day), style: context.text.eyebrow),
               const Spacer(),
-              Text(Formatters.peso(total), style: AppTextStyles.captionSmall),
+              Text(Formatters.peso(total), style: context.text.captionSmall),
             ],
           ),
         ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_theme.dart';
 import 'about_screen.dart';
 import 'expense_list_screen.dart';
@@ -38,10 +38,7 @@ class _MainShellState extends State<MainShell> {
         layoutBuilder: (currentChild, previousChildren) {
           return Stack(
             fit: StackFit.expand,
-            children: [
-              ...previousChildren,
-              ?currentChild,
-            ],
+            children: [...previousChildren, ?currentChild],
           );
         },
         transitionBuilder: (child, animation) {
@@ -81,12 +78,12 @@ class _MainShellState extends State<MainShell> {
         },
       ),
       bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: AppColors.charcoal08,
+              color: context.palette.shadow,
               blurRadius: 20,
-              offset: Offset(0, -4),
+              offset: const Offset(0, -4),
             ),
           ],
         ),

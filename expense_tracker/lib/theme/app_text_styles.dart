@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'app_colors.dart';
+import 'app_palette.dart';
 
 /// Type scale for Plus Jakarta Sans.
 ///
@@ -8,6 +8,9 @@ import 'app_colors.dart';
 /// -0.02em to -0.04em; values below are that ratio converted to logical pixels
 /// for each size, e.g. 40px × -0.04 = -1.6).
 /// Body: regular / medium with neutral or slightly loose tracking.
+///
+/// The styles here carry no colour on purpose. Read them through
+/// `context.text` so the right light/dark colour is applied automatically.
 class AppTextStyles {
   AppTextStyles._();
 
@@ -16,7 +19,6 @@ class AppTextStyles {
     height: 1.06,
     fontWeight: FontWeight.w800,
     letterSpacing: -1.6, // -0.04em
-    color: AppColors.charcoal,
   );
 
   static const h1 = TextStyle(
@@ -24,7 +26,6 @@ class AppTextStyles {
     height: 1.1,
     fontWeight: FontWeight.w800,
     letterSpacing: -1.2, // -0.04em
-    color: AppColors.charcoal,
   );
 
   static const h2 = TextStyle(
@@ -32,7 +33,6 @@ class AppTextStyles {
     height: 1.2,
     fontWeight: FontWeight.w700,
     letterSpacing: -0.66, // -0.03em
-    color: AppColors.charcoal,
   );
 
   static const h3 = TextStyle(
@@ -40,7 +40,6 @@ class AppTextStyles {
     height: 1.25,
     fontWeight: FontWeight.w700,
     letterSpacing: -0.34, // -0.02em
-    color: AppColors.charcoal,
   );
 
   /// Small uppercase eyebrow label above sections.
@@ -49,7 +48,6 @@ class AppTextStyles {
     height: 1.2,
     fontWeight: FontWeight.w700,
     letterSpacing: 1.1,
-    color: AppColors.muted,
   );
 
   static const body = TextStyle(
@@ -57,7 +55,6 @@ class AppTextStyles {
     height: 1.5,
     fontWeight: FontWeight.w400,
     letterSpacing: 0.1,
-    color: AppColors.charcoal,
   );
 
   static const bodyMedium = TextStyle(
@@ -65,7 +62,6 @@ class AppTextStyles {
     height: 1.5,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.1,
-    color: AppColors.charcoal,
   );
 
   static const bodyStrong = TextStyle(
@@ -73,7 +69,6 @@ class AppTextStyles {
     height: 1.4,
     fontWeight: FontWeight.w600,
     letterSpacing: 0,
-    color: AppColors.charcoal,
   );
 
   static const caption = TextStyle(
@@ -81,7 +76,6 @@ class AppTextStyles {
     height: 1.4,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.2,
-    color: AppColors.muted,
   );
 
   static const captionSmall = TextStyle(
@@ -89,7 +83,6 @@ class AppTextStyles {
     height: 1.3,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.2,
-    color: AppColors.muted,
   );
 
   /// Big money figures — tabular figures keep columns from jittering.
@@ -99,7 +92,6 @@ class AppTextStyles {
     fontWeight: FontWeight.w800,
     letterSpacing: -1.4,
     fontFeatures: [FontFeature.tabularFigures()],
-    color: AppColors.charcoal,
   );
 
   static const amountSmall = TextStyle(
@@ -108,7 +100,6 @@ class AppTextStyles {
     fontWeight: FontWeight.w700,
     letterSpacing: -0.4,
     fontFeatures: [FontFeature.tabularFigures()],
-    color: AppColors.charcoal,
   );
 
   static const amountNegative = TextStyle(
@@ -117,6 +108,52 @@ class AppTextStyles {
     fontWeight: FontWeight.w700,
     letterSpacing: -0.2,
     fontFeatures: [FontFeature.tabularFigures()],
-    color: AppColors.danger,
   );
+}
+
+/// The type scale resolved against the current [AppPalette].
+class AppTextTheme {
+  const AppTextTheme(this.palette);
+
+  final AppPalette palette;
+
+  TextStyle get display =>
+      AppTextStyles.display.copyWith(color: palette.textPrimary);
+
+  TextStyle get h1 => AppTextStyles.h1.copyWith(color: palette.textPrimary);
+
+  TextStyle get h2 => AppTextStyles.h2.copyWith(color: palette.textPrimary);
+
+  TextStyle get h3 => AppTextStyles.h3.copyWith(color: palette.textPrimary);
+
+  TextStyle get eyebrow =>
+      AppTextStyles.eyebrow.copyWith(color: palette.textSecondary);
+
+  TextStyle get body => AppTextStyles.body.copyWith(color: palette.textPrimary);
+
+  TextStyle get bodyMedium =>
+      AppTextStyles.bodyMedium.copyWith(color: palette.textPrimary);
+
+  TextStyle get bodyStrong =>
+      AppTextStyles.bodyStrong.copyWith(color: palette.textPrimary);
+
+  TextStyle get caption =>
+      AppTextStyles.caption.copyWith(color: palette.textSecondary);
+
+  TextStyle get captionSmall =>
+      AppTextStyles.captionSmall.copyWith(color: palette.textSecondary);
+
+  TextStyle get amount =>
+      AppTextStyles.amount.copyWith(color: palette.textPrimary);
+
+  TextStyle get amountSmall =>
+      AppTextStyles.amountSmall.copyWith(color: palette.textPrimary);
+
+  TextStyle get amountNegative =>
+      AppTextStyles.amountNegative.copyWith(color: palette.danger);
+}
+
+/// `context.text.h1`, `context.text.caption`, …
+extension AppTextThemeContext on BuildContext {
+  AppTextTheme get text => AppTextTheme(palette);
 }

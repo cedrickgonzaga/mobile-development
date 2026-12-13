@@ -41,4 +41,58 @@ class AppColors {
   static const dangerPressed = Color(0xFFA95349);
   static const danger16 = Color(0x29C2695F);
   static const danger10 = Color(0x1AC2695F);
+
+  // ---------------------------------------------------------------------------
+  // Dark-mode tokens. Kept here so every colour still lives in one file; the
+  // light palette above and these values are wired together in `AppPalette`.
+  // ---------------------------------------------------------------------------
+
+  /// Deep background for dark mode.
+  static const darkBackground = Color(0xFF14171A);
+
+  /// Cards, fields, dialogs and sheets in dark mode.
+  static const darkSurface = Color(0xFF1E2226);
+
+  /// Slightly lighter surface for pills and muted panels.
+  static const darkSurfaceMuted = Color(0xFF262B2F);
+
+  /// Text field fill in dark mode.
+  static const darkInputFill = Color(0xFF242A2E);
+
+  /// Primary text in dark mode.
+  static const darkText = Color(0xFFF0F3F2);
+
+  /// Secondary text in dark mode.
+  static const darkMuted = Color(0xFF9AA4AA);
+
+  /// Soft white borders in dark mode.
+  static const darkBorder = Color(0x1AFFFFFF);
+  static const darkBorderFaint = Color(0x0DFFFFFF);
+  static const darkWash = Color(0x0FFFFFFF);
+
+  /// A slightly brighter purple so accents keep their contrast on dark.
+  static const darkPurple = Color(0xFFA9ACEB);
+  static const darkPurpleHover = Color(0xFFB9BCF0);
+  static const darkPurplePressed = Color(0xFF8E92E0);
+  static const darkPurple16 = Color(0x33A9ACEB);
+  static const darkPurple10 = Color(0x1FA9ACEB);
+
+  static const darkTeal = Color(0xFFA9CCBF);
+  static const darkTeal16 = Color(0x33A9CCBF);
+  static const darkYellow = Color(0xFFF7CF7A);
+  static const darkYellow24 = Color(0x33F7CF7A);
+
+  static const darkDanger = Color(0xFFE2958C);
+  static const darkDangerPressed = Color(0xFFC97D74);
+  static const darkDanger16 = Color(0x33E2958C);
+  static const darkDanger10 = Color(0x1FE2958C);
+
+  /// Text/icon colour placed on accent or danger fills in dark mode.
+  static const darkOnAccent = Color(0xFF1B1D21);
+
+  static const darkShadow = Color(0x66000000);
+  static const darkSnackbar = Color(0xFF2E3438);
+  static const darkDisabled = Color(0x73F0F3F2);
+  static const darkDisabledFill = Color(0x4DA9ACEB);
+  static const darkDisabledOnAccent = Color(0x99F0F3F2);
 }

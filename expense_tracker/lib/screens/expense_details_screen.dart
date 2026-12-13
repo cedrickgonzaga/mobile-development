@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/database_helper.dart';
 import '../models/expense.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/app_theme.dart';
@@ -46,15 +46,13 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
   Future<void> _edit() async {
     final expense = _expense;
     if (expense == null) return;
-    final saved = await Navigator.of(context).push<bool>(
-      fadeRoute(ExpenseFormScreen(expense: expense)),
-    );
+    final saved = await Navigator.of(context)
+        .push<bool>(fadeRoute(ExpenseFormScreen(expense: expense)));
     if (saved != true) return;
     await _load();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Expense updated')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Expense updated')));
   }
 
   Future<void> _confirmDelete() async {
@@ -76,7 +74,7 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
               child: const Text('Cancel'),
             ),
             FilledButton(
-              style: AppTheme.dangerFilledButtonStyle,
+              style: AppTheme.dangerFilledButtonStyle(dialogContext.palette),
               onPressed: () => Navigator.of(dialogContext).pop(true),
               child: const Text('Delete'),
             ),
@@ -99,17 +97,17 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _expense == null
-                ? Center(
-                    child: Text(
-                      'This expense no longer exists.',
-                      style: AppTextStyles.caption,
-                    ),
-                  )
-                : _DetailsBody(
-                    expense: _expense!,
-                    onEdit: _edit,
-                    onDelete: _confirmDelete,
-                  ),
+            ? Center(
+                child: Text(
+                  'This expense no longer exists.',
+                  style: context.text.caption,
+                ),
+              )
+            : _DetailsBody(
+                expense: _expense!,
+                onEdit: _edit,
+                onDelete: _confirmDelete,
+              ),
       ),
     );
   }
@@ -137,18 +135,17 @@ class _DetailsBody extends StatelessWidget {
             children: [
               CategoryBadge(category: expense.category, size: 56),
               const SizedBox(height: AppSpacing.lg),
-              Text(Formatters.peso(expense.amount),
-                  style: AppTextStyles.amount),
+              Text(Formatters.peso(expense.amount), style: context.text.amount),
               const SizedBox(height: AppSpacing.sm),
               Text(
                 expense.title,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.h2,
+                style: context.text.h2,
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 Formatters.fullDate(expense.date),
-                style: AppTextStyles.caption,
+                style: context.text.caption,
               ),
             ],
           ),
@@ -177,9 +174,9 @@ class _DetailsBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('NOTE', style: AppTextStyles.eyebrow),
+                Text('NOTE', style: context.text.eyebrow),
                 const SizedBox(height: AppSpacing.sm),
-                Text(expense.note, style: AppTextStyles.body),
+                Text(expense.note, style: context.text.body),
               ],
             ),
           ),
@@ -194,16 +191,16 @@ class _DetailsBody extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         OutlinedButton.icon(
           onPressed: onDelete,
-          icon: const Icon(
+          icon: Icon(
             Icons.delete_outline_rounded,
             size: 18,
-            color: AppColors.danger,
+            color: context.palette.danger,
           ),
-          label: const Text(
+          label: Text(
             'Delete',
-            style: TextStyle(color: AppColors.danger),
+            style: TextStyle(color: context.palette.danger),
           ),
-          style: AppTheme.dangerOutlinedButtonStyle,
+          style: AppTheme.dangerOutlinedButtonStyle(context.palette),
         ),
       ],
     );
@@ -222,13 +219,13 @@ class _InfoRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       child: Row(
         children: [
-          Text(label, style: AppTextStyles.caption),
+          Text(label, style: context.text.caption),
           const Spacer(),
           Flexible(
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: AppTextStyles.bodyMedium,
+              style: context.text.bodyMedium,
             ),
           ),
         ],

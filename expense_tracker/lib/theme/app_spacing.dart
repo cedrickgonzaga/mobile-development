@@ -17,13 +17,4 @@ class AppSpacing {
 
   /// Bottom padding that clears the floating action button / nav bar.
   static const bottomSafe = EdgeInsets.only(bottom: 32);
-
-  /// Standard shadow for white cards on the sage background.
-  static const cardShadow = <BoxShadow>[
-    BoxShadow(
-      color: Color(0x0F282A2E),
-      blurRadius: 24,
-      offset: Offset(0, 8),
-    ),
-  ];
 }

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../data/database_helper.dart';
 import '../models/expense.dart';
 import '../models/expense_category.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../utils/formatters.dart';
@@ -118,9 +118,7 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_isEditing ? 'Edit expense' : 'New expense'),
-      ),
+      appBar: AppBar(title: Text(_isEditing ? 'Edit expense' : 'New expense')),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -131,8 +129,8 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
                 _isEditing
                     ? 'Update the details and save your changes.'
                     : 'Record what you spent. Only the title, amount, '
-                        'category and date are required.',
-                style: AppTextStyles.caption,
+                          'category and date are required.',
+                style: context.text.caption,
               ),
               const SizedBox(height: AppSpacing.xl),
 
@@ -187,7 +185,7 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
               const SizedBox(height: AppSpacing.xl),
 
               // Category
-              Text('Category', style: AppTextStyles.caption),
+              Text('Category', style: context.text.caption),
               const SizedBox(height: AppSpacing.sm),
               Wrap(
                 spacing: AppSpacing.sm,
@@ -211,8 +209,8 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
                 const SizedBox(height: AppSpacing.sm),
                 Text(
                   'Choose a category',
-                  style: AppTextStyles.captionSmall.copyWith(
-                    color: AppColors.danger,
+                  style: context.text.captionSmall.copyWith(
+                    color: context.palette.danger,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -225,17 +223,16 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
                 controller: _dateController,
                 readOnly: true,
                 onTap: _pickDate,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Date',
                   hintText: 'Select a date',
                   suffixIcon: Icon(
                     Icons.calendar_today_rounded,
                     size: 18,
-                    color: AppColors.muted,
+                    color: context.palette.textSecondary,
                   ),
                 ),
-                validator: (_) =>
-                    _date == null ? 'Please choose a date' : null,
+                validator: (_) => _date == null ? 'Please choose a date' : null,
               ),
               const SizedBox(height: AppSpacing.lg),
 
@@ -258,12 +255,12 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
               FilledButton(
                 onPressed: _saving ? null : _save,
                 child: _saving
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: AppColors.white,
+                          color: context.palette.disabledOnAccent,
                         ),
                       )
                     : Text(_isEditing ? 'Save changes' : 'Save expense'),
